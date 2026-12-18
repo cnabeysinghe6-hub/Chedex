@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHEDEX. — Web Development &amp; Digital Agency | Ja-Ela, Sri Lanka</title>
+  <meta name="description" content="Bespoke web development, SEO, digital marketing, graphic design, and website maintenance in Ja-Ela, Sri Lanka. Built around your brand—never recycled templates." />
+
+  <!-- Google Fonts: Anton (Display) + Plus Jakarta Sans (Body/UI) + JetBrains Mono (Studio Craft Micro-Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            chedex: '#FFE17C',
+            offwhite: '#F4F4F5',
+            muted: '#A1A1AA',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --obsidian: #09090B;
+      --gold: #FFE17C;
+    }
+
+    html, body {
+      background-color: var(--obsidian);
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle analog film grain so obsidian canvas feels editorial & tactile */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .font-display {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.015em;
+    }
+
+    /* Authentic iOS Liquid Glassmorphism */
+    .glass {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.10),
+        0 20px 50px -20px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-strong {
+      background: linear-gradient(165deg, rgba(24, 24, 28, 0.78) 0%, rgba(12, 12, 15, 0.86) 100%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+        0 24px 60px -20px rgba(0, 0, 0, 0.8);
+    }
+
+    .glass-gold {
+      background: linear-gradient(160deg, rgba(255, 225, 124, 0.10) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 225, 124, 0.35);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 225, 124, 0.25),
+        0 24px 60px -24px rgba(255, 225, 124, 0.18);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.35s ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 225, 124, 0.38);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 28px 65px -24px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 225, 124, 0.12);
+    }
+
+    /* Fine architectural grid */
+    .studio-grid {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Ambient floating orbs behind glass surfaces */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(18px, -14px) scale(1.05); }
+    }
+    .orb {
+      animation: floatSlow 14s ease-in-out infinite;
+    }
+    .orb-delay {
+      animation: floatSlow 18s ease-in-out infinite reverse;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth FAQ accordion */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      opacity: 0;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-inner { overflow: hidden; }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+      color: #FFE17C;
+    }
+
+    /* Active chip in wizard */
+    .wizard-chip[aria-pressed="true"] {
+      background: #FFE17C;
+      color: #09090B;
+      border-color: #FFE17C;
+      font-weight: 600;
+      box-shadow: 0 8px 24px -8px rgba(255, 225, 124, 0.45);
+    }
+
+    /* Toast */
+    #toast {
+      transform: translateY(140%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Live growth curve draw */
+    .growth-line {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 40;
+      transition: stroke-dashoffset 1s ease;
+    }
+    .service-card:hover .growth-line {
+      stroke-dashoffset: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-offwhite antialiased selection:bg-chedex selection:text-obsidian">
+
+  <!-- Ambient Background Light Orbs (makes iOS glass genuinely luminous) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="orb absolute -top-32 left-[8%] w-[420px] h-[420px] rounded-full bg-chedex/[0.085] blur-[120px]"></div>
+    <div class="orb-delay absolute top-[28%] -right-28 w-[460px] h-[460px] rounded-full bg-slate-400/[0.07] blur-[130px]"></div>
+    <div class="orb absolute bottom-[12%] left-[22%] w-[520px] h-[360px] rounded-full bg-chedex/[0.055] blur-[140px]"></div>
+  </div>
+
+  <!-- ==================== 1. FLOATING iOS-STYLE FROSTED GLASS NAVBAR ==================== -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6">
+    <div class="max-w-6xl mx-auto glass-strong rounded-full px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+      <!-- Brand Mark -->
+      <a href="#" class="font-display text-2xl sm:text-[1.7rem] tracking-wide text-offwhite hover:opacity-90 transition flex items-center">
+        CHEDEX<span class="text-chedex">.</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-muted">
+        <a href="#services" class="hover:text-offwhite transition">Services</a>
+        <a href="#how-it-works" class="hover:text-offwhite transition">How it works</a>
+        <a href="#why-chedex" class="hover:text-offwhite transition">Why Chedex</a>
+        <a href="#faq" class="hover:text-offwhite transition">FAQ</a>
+        <a href="#contact" class="hover:text-offwhite transition">Contact</a>
+      </nav>
+
+      <!-- CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <a href="#project-starter" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full bg-chedex text-obsidian text-xs font-semibold hover:bg-chedex/90 active:scale-[0.97] transition shadow-lg shadow-chedex/20">
+          Get a free quote
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden w-9 h-9 rounded-full glass-pill flex items-center justify-center text-offwhite hover:text-chedex transition">
+          <svg id="menuIconOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Glass Drawer -->
+    <div id="mobileMenu" class="md:hidden hidden max-w-6xl mx-auto mt-2.5 glass-strong rounded-3xl p-4 space-y-1">
+      <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-2xl text-sm font-medium text-offwhite hover:bg-white/5 transition">Services</a>
+      <a href="#how-it-works" class="mobile-nav-link block px-4 py-3 rounded-2xl text-sm font-medium text-offwhite hover:bg-white/5 transition">How it works</a>
+      <a href="#why-chedex" class="mobile-nav-link block px-4 py-3 rounded-2xl text-sm font-medium text-offwhite hover:bg-white/5 transition">Why Chedex</a>
+      <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-2xl text-sm font-medium text-offwhite hover:bg-white/5 transition">FAQ</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-2xl text-sm font-medium text-offwhite hover:bg-white/5 transition">Contact</a>
+      <a href="#project-starter" class="mobile-nav-link block mt-2 px-4 py-3 rounded-full bg-chedex text-obsidian text-center text-sm font-semibold">
+        Get a free quote
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ==================== 2. EDITORIAL HERO SECTION ==================== -->
+    <section class="relative studio-grid pt-32 sm:pt-40 pb-20 sm:pb-28 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 space-y-7">
+            <!-- Eyebrow -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-pill font-mono text-[11px] tracking-wider text-muted uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-chedex shadow-[0_0_8px_#FFE17C]"></span>
+              JA-ELA, SRI LANKA · DIGITAL STUDIO
+            </div>
+
+            <!-- Display Headline -->
+            <h1 class="font-display text-[3.5rem] sm:text-7xl lg:text-[5.8rem] leading-[0.94] uppercase text-offwhite tracking-tight">
+              WHERE BRANDS<br />
+              BECOME <span class="text-chedex">MORE.</span>
+            </h1>
+
+            <!-- Concise Subcopy -->
+            <p class="text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+              Hand-crafted websites, local SEO, digital marketing, and brand design under one roof—tailored to your business colors, never recycled templates.
+            </p>
+
+            <!-- Direct Hero Action Buttons -->
+            <div class="space-y-3 pt-1">
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://wa.me/94702455440?text=Hi%20CHEDEX!%20I'd%20like%20to%20discuss%20a%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-chedex text-obsidian text-sm font-semibold hover:bg-chedex/90 active:scale-[0.98] transition whitespace-nowrap shadow-lg shadow-chedex/20"
+                >
+                  Let's work together
+                </a>
+                <a
+                  href="#services"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full glass-pill text-sm font-semibold text-offwhite hover:border-chedex/50 hover:text-chedex active:scale-[0.98] transition whitespace-nowrap"
+                >
+                  <span>Explore services</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+              <p class="font-mono text-[11px] text-muted/80 pl-1">
+                Opens WhatsApp with your message ready. Nothing is sent until you press Send.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Layered Frosted-Glass Studio Preview Workspace -->
+          <div class="lg:col-span-5">
+            <div class="relative">
+              <!-- Ambient glow right under the card -->
+              <div class="absolute -inset-4 bg-gradient-to-tr from-chedex/15 via-transparent to-slate-300/10 blur-3xl rounded-full pointer-events-none"></div>
+
+              <div class="relative glass-strong rounded-[28px] p-4 sm:p-5 space-y-4">
+                <!-- Window Chrome -->
+                <div class="flex items-center justify-between px-1 pb-3 border-b border-white/10">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F57]/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#28C840]/80"></span>
+                  </div>
+                  <span class="font-mono text-[11px] text-muted">chedex.site — project workspace</span>
+                  <!-- Desktop / Mobile Toggle Aesthetic -->
+                  <div class="flex items-center gap-1 p-0.5 rounded-lg bg-white/5 border border-white/10">
+                    <button type="button" id="previewDesktopBtn" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/15 text-offwhite transition" title="Desktop preview">Desk</button>
+                    <button type="button" id="previewMobileBtn" class="px-1.5 py-0.5 rounded text-[10px] font-mono text-muted hover:text-offwhite transition" title="Mobile preview">Mob</button>
+                  </div>
+                </div>
+
+                <!-- Floating iOS Pages Bar -->
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <span class="px-3 py-1 rounded-full bg-chedex text-obsidian text-[11px] font-semibold">Home</span>
+                    <span class="px-3 py-1 rounded-full glass-pill text-muted text-[11px]">Services</span>
+                    <span class="px-3 py-1 rounded-full glass-pill text-muted text-[11px]">About</span>
+                    <span class="px-3 py-1 rounded-full glass-pill text-muted text-[11px]">Contact</span>
+                  </div>
+                </div>
+
+                <!-- Inner Live Canvas Preview -->
+                <div id="studioCanvas" class="rounded-2xl bg-black/45 border border-white/10 p-5 space-y-4 transition-all duration-300 mx-auto w-full">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-mono text-[10px] text-offwhite">
+                      <span class="w-2 h-2 rounded-sm bg-chedex"></span>
+                      Anton Regular
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 font-mono text-[10px] text-chedex">
+                      #FFE17C
+                    </span>
+                  </div>
+
+                  <div class="space-y-1.5 pt-1">
+                    <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Chedex Studio</p>
+                    <h3 class="font-display text-3xl sm:text-[2.2rem] uppercase leading-[0.95] text-offwhite">
+                      WHERE BRANDS BECOME <span class="text-chedex">MORE.</span>
+                    </h3>
+                  </div>
+
+                  <!-- Mini frosted telemetry row -->
+                  <div class="grid grid-cols-3 gap-2 pt-2">
+                    <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] p-2.5">
+                      <p class="font-mono text-[9px] text-muted uppercase">Speed</p>
+                      <p class="text-xs font-semibold text-emerald-400 mt-0.5">99/100</p>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] p-2.5">
+                      <p class="font-mono text-[9px] text-muted uppercase">Mobile</p>
+                      <p class="text-xs font-semibold text-offwhite mt-0.5">Fluid</p>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] p-2.5">
+                      <p class="font-mono text-[9px] text-muted uppercase">SEO</p>
+                      <p class="text-xs font-semibold text-chedex mt-0.5">Ready</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PROBLEM VS. SOLUTION ==================== -->
+    <section id="why-chedex" class="py-20 sm:py-28 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12 sm:mb-16 reveal">
+          <p class="font-mono text-xs font-medium tracking-widest uppercase text-chedex mb-3">WHY CHEDEX</p>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase text-offwhite leading-[0.98]">
+            BUILDING ONLINE SHOULDN'T FEEL THIS MESSY.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Asymmetric Old Way Card -->
+          <div class="md:col-span-5 glass rounded-3xl p-7 sm:p-9 space-y-6 reveal">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-2xl sm:text-3xl uppercase text-muted">The old way</h3>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-muted">Typical</span>
+            </div>
+            <ul class="space-y-4 text-sm text-muted leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-white/5 border border-white/10 text-muted flex items-center justify-center text-[10px]">✕</span>
+                <span>Cookie-cutter templates that look just like your competitors</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-white/5 border border-white/10 text-muted flex items-center justify-center text-[10px]">✕</span>
+                <span>Slow websites that break or feel cramped on mobile phones</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-white/5 border border-white/10 text-muted flex items-center justify-center text-[10px]">✕</span>
+                <span>Design, development, and marketing scattered across different freelancers</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-white/5 border border-white/10 text-muted flex items-center justify-center text-[10px]">✕</span>
+                <span>Radio silence the moment your website goes live</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Asymmetric Chedex Way Card (Gold Specular Glass) -->
+          <div class="md:col-span-7 glass-gold rounded-3xl p-7 sm:p-9 space-y-6 reveal">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-2xl sm:text-3xl uppercase text-offwhite">The Chedex way</h3>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-chedex text-obsidian font-semibold">Studio Standard</span>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-offwhite leading-relaxed">
+              <li class="rounded-2xl bg-black/25 border border-white/10 p-4 flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-chedex/20 text-chedex flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Clean, bold design tailored to your brand colors and voice</span>
+              </li>
+              <li class="rounded-2xl bg-black/25 border border-white/10 p-4 flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-chedex/20 text-chedex flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Fast, mobile-first builds with SEO-ready code from day one</span>
+              </li>
+              <li class="rounded-2xl bg-black/25 border border-white/10 p-4 flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-chedex/20 text-chedex flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Web development, SEO, marketing, and graphic design with one team</span>
+              </li>
+              <li class="rounded-2xl bg-black/25 border border-white/10 p-4 flex items-start gap-3">
+                <span class="mt-0.5 w-5 h-5 flex-shrink-0 rounded-full bg-chedex/20 text-chedex flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Ongoing support after launch—message us on WhatsApp anytime</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ATTRACTIVE SERVICES BENTO GRID (iOS GLASS MICRO-VISUALS) ==================== -->
+    <section id="services" class="py-20 sm:py-28 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 sm:mb-16 reveal">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs font-medium tracking-widest uppercase text-chedex mb-3">SERVICES</p>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase text-offwhite leading-[0.98]">
+              EVERYTHING YOUR BRAND NEEDS.
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-muted max-w-md">
+            Five core services crafted under one roof. Click any card to inspect exact deliverables.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+          <!-- 1. WEB DEVELOPMENT (Large Span Card) -->
+          <button type="button" data-service="web" class="service-card lg:col-span-4 text-left group glass glass-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 reveal">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+              <div class="sm:col-span-6 space-y-3">
+                <span class="inline-block font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-chedex">
+                  design · mobile · seo · launch
+                </span>
+                <h3 class="font-display text-3xl sm:text-4xl uppercase text-offwhite group-hover:text-chedex transition">
+                  Web development
+                </h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Fast, responsive websites and online stores built around one goal: turning visitors into customers.
+                </p>
+              </div>
+              <!-- Micro-Visual: Browser Build Status Preview -->
+              <div class="sm:col-span-6 rounded-2xl bg-black/50 border border-white/10 p-4 space-y-2.5">
+                <div class="flex items-center justify-between border-b border-white/[0.08] pb-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                    <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                    <span class="w-2 h-2 rounded-full bg-chedex"></span>
+                  </div>
+                  <span class="font-mono text-[10px] text-muted">build://production</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 font-mono text-[10px]">
+                  <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.06]">
+                    <span class="text-offwhite">design</span><span class="text-emerald-400">✓</span>
+                  </div>
+                  <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.06]">
+                    <span class="text-offwhite">mobile</span><span class="text-emerald-400">✓</span>
+                  </div>
+                  <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.06]">
+                    <span class="text-offwhite">seo</span><span class="text-emerald-400">✓</span>
+                  </div>
+                  <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-chedex/15 border border-chedex/30">
+                    <span class="text-chedex">launch</span><span class="text-chedex">●</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-offwhite group-hover:text-chedex transition">
+              <span>Explore service</span>
+              <span class="group-hover:translate-x-1 transition">→</span>
+            </div>
+          </button>
+
+          <!-- 2. SEO (Sri Lanka Local Search) -->
+          <button type="button" data-service="seo" class="service-card lg:col-span-2 text-left group glass glass-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 reveal">
+            <div class="space-y-4">
+              <!-- Micro-Visual: Mini Local Search Ranking Card -->
+              <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 space-y-2.5">
+                <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10">
+                  <svg class="w-3 h-3 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                  <span class="font-mono text-[10px] text-offwhite truncate">best bakery in Ja-Ela</span>
+                </div>
+                <div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-chedex/12 border border-chedex/30">
+                  <span class="text-[11px] font-semibold text-offwhite">Your business</span>
+                  <span class="font-mono text-[10px] font-bold text-chedex">#1</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-display text-3xl uppercase text-offwhite group-hover:text-chedex transition">SEO</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Local Sri Lanka search optimization so customers find your business first.
+                </p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-offwhite group-hover:text-chedex transition">
+              <span>Explore service</span><span class="group-hover:translate-x-1 transition">→</span>
+            </div>
+          </button>
+
+          <!-- 3. DIGITAL MARKETING -->
+          <button type="button" data-service="marketing" class="service-card lg:col-span-2 text-left group glass glass-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 reveal">
+            <div class="space-y-4">
+              <!-- Micro-Visual: Campaign Growth Curve SVG -->
+              <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] text-muted uppercase">Social + ads</span>
+                  <span class="font-mono text-[10px] text-emerald-400">+184% reach</span>
+                </div>
+                <svg viewBox="0 0 200 46" class="w-full h-11 overflow-visible">
+                  <defs>
+                    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFE17C" stop-opacity="0.35" />
+                      <stop offset="100%" stop-color="#FFE17C" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,40 Q40,38 75,26 T145,18 T200,5 L200,46 L0,46 Z" fill="url(#goldGrad)" />
+                  <path class="growth-line" d="M0,40 Q40,38 75,26 T145,18 T200,5" fill="none" stroke="#FFE17C" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="200" cy="5" r="3.5" fill="#FFE17C" />
+                </svg>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-display text-3xl uppercase text-offwhite group-hover:text-chedex transition">Digital marketing</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Targeted social content and ad campaigns that keep your inbox busy.
+                </p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-offwhite group-hover:text-chedex transition">
+              <span>Explore service</span><span class="group-hover:translate-x-1 transition">→</span>
+            </div>
+          </button>
+
+          <!-- 4. GRAPHIC DESIGN -->
+          <button type="button" data-service="design" class="service-card lg:col-span-2 text-left group glass glass-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 reveal">
+            <div class="space-y-4">
+              <!-- Micro-Visual: Typography & Swatch Canvas -->
+              <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-end gap-2">
+                  <span class="font-display text-4xl leading-none text-offwhite">Aa</span>
+                  <span class="font-mono text-[9px] text-muted pb-1">grid 8px</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-6 h-6 rounded-lg bg-chedex border border-white/20 shadow-sm" title="#FFE17C"></span>
+                  <span class="w-6 h-6 rounded-lg bg-offwhite border border-white/20" title="#F4F4F5"></span>
+                  <span class="w-6 h-6 rounded-lg bg-zinc-800 border border-white/20" title="#27272A"></span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-display text-3xl uppercase text-offwhite group-hover:text-chedex transition">Graphic design</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Social posts, ads, posters, and cohesive brand identity systems.
+                </p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-offwhite group-hover:text-chedex transition">
+              <span>Explore service</span><span class="group-hover:translate-x-1 transition">→</span>
+            </div>
+          </button>
+
+          <!-- 5. WEBSITE MAINTENANCE -->
+          <button type="button" data-service="maintenance" class="service-card lg:col-span-2 text-left group glass glass-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 reveal">
+            <div class="space-y-4">
+              <!-- Micro-Visual: iOS System Status Card -->
+              <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 space-y-1.5 font-mono text-[10px]">
+                <div class="flex items-center justify-between">
+                  <span class="text-muted">Backups</span>
+                  <span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Running</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-muted">Security checks</span>
+                  <span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Active</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-muted">Updates</span>
+                  <span class="inline-flex items-center gap-1.5 text-chedex"><span class="w-1.5 h-1.5 rounded-full bg-chedex"></span>Monitored</span>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <h3 class="font-display text-3xl uppercase text-offwhite group-hover:text-chedex transition">Website maintenance</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Regular backups, security checks, and quick fixes so you stay online.
+                </p>
+              </div>
+            </div>
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-offwhite group-hover:text-chedex transition">
+              <span>Explore service</span><span class="group-hover:translate-x-1 transition">→</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROCESS (01 -> 02 -> 03) ==================== -->
+    <section id="how-it-works" class="py-20 sm:py-28 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <p class="font-mono text-xs font-medium tracking-widest uppercase text-chedex mb-3">PROCESS</p>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase text-offwhite leading-[0.98]">
+            SIMPLE FROM FIRST CHAT TO LAUNCH DAY.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="relative overflow-hidden glass rounded-3xl p-8 space-y-3 reveal">
+            <span class="pointer-events-none select-none font-display text-[7rem] leading-none text-white/[0.045] absolute -top-3 right-5">01</span>
+            <p class="font-mono text-[11px] text-chedex uppercase tracking-wider">Step 01</p>
+            <h3 class="font-display text-3xl uppercase text-offwhite">Discover</h3>
+            <p class="text-sm text-muted leading-relaxed relative z-10">
+              We learn about your business, customers, and goals, then map out the exact pages, content, and services you need.
+            </p>
+          </div>
+          <div class="relative overflow-hidden glass rounded-3xl p-8 space-y-3 reveal">
+            <span class="pointer-events-none select-none font-display text-[7rem] leading-none text-white/[0.045] absolute -top-3 right-5">02</span>
+            <p class="font-mono text-[11px] text-chedex uppercase tracking-wider">Step 02</p>
+            <h3 class="font-display text-3xl uppercase text-offwhite">Design &amp; build</h3>
+            <p class="text-sm text-muted leading-relaxed relative z-10">
+              We craft a bold layout in your brand colors, then build a fast, mobile-friendly, SEO-ready site for your approval.
+            </p>
+          </div>
+          <div class="relative overflow-hidden glass rounded-3xl p-8 space-y-3 reveal">
+            <span class="pointer-events-none select-none font-display text-[7rem] leading-none text-white/[0.045] absolute -top-3 right-5">03</span>
+            <p class="font-mono text-[11px] text-chedex uppercase tracking-wider">Step 03</p>
+            <h3 class="font-display text-3xl uppercase text-offwhite">Launch &amp; grow</h3>
+            <p class="text-sm text-muted leading-relaxed relative z-10">
+              We go live and keep growing with you through ongoing maintenance, marketing, and direct WhatsApp support.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TRUST STRIP ==================== -->
+    <section class="py-16 sm:py-20 border-b border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <h2 class="font-display text-3xl sm:text-4xl uppercase text-offwhite mb-9">
+          BUILT TO WORK WITH YOU.
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass rounded-2xl p-6 space-y-2">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-chedex">WhatsApp or inquiry form</p>
+            <h3 class="text-base font-semibold text-offwhite">Clear communication</h3>
+            <p class="text-sm text-muted">Tell us about your business and goals. We reply directly on WhatsApp with a clear plan.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 space-y-2">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-chedex">Web &amp; graphic design</p>
+            <h3 class="text-base font-semibold text-offwhite">Built around your brand</h3>
+            <p class="text-sm text-muted">Your colors, your logo, your tone. Clean, bold, and custom—never a recycled template.</p>
+          </div>
+          <div class="glass rounded-2xl p-6 space-y-2">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-chedex">Maintenance &amp; updates</p>
+            <h3 class="text-base font-semibold text-offwhite">Support after launch</h3>
+            <p class="text-sm text-muted">We stay with you after launch with updates, security, and quick fixes whenever you need them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. INTERACTIVE 01/07 PROJECT STARTER WIZARD ==================== -->
+    <section id="project-starter" class="py-20 sm:py-28 border-b border-white/[0.06]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 space-y-3 reveal">
+          <p class="font-mono text-xs font-medium tracking-widest uppercase text-chedex">START A PROJECT</p>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase text-offwhite">
+            LET'S GROW TOGETHER.
+          </h2>
+          <p class="text-sm sm:text-base text-muted">
+            Answer a few quick questions so we can recommend the right plan.
+          </p>
+        </div>
+
+        <div class="glass-strong rounded-[28px] p-6 sm:p-10 reveal">
+          <!-- Step Indicator -->
+          <div class="flex items-center justify-between font-mono text-xs mb-3">
+            <span id="wizardStepLabel" class="text-chedex uppercase tracking-wider">01 / 07 · Service</span>
+            <span id="wizardPercent" class="text-muted">14%</span>
+          </div>
+          <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden mb-8">
+            <div id="wizardProgressBar" class="h-full bg-chedex transition-all duration-300" style="width: 14%"></div>
+          </div>
+
+          <!-- Dynamic Step Container -->
+          <div id="wizardBody" class="min-h-[180px]"></div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-10 pt-6 border-t border-white/10">
+            <button id="wizardBackBtn" type="button" class="px-5 py-2.5 rounded-full glass-pill text-xs font-medium text-offwhite hover:bg-white/10 transition disabled:opacity-35 disabled:cursor-not-allowed" disabled>
+              Back
+            </button>
+            <div class="flex items-center gap-3">
+              <button id="wizardSkipBtn" type="button" class="px-4 py-2.5 text-xs font-medium text-muted hover:text-offwhite transition">
+                Skip
+              </button>
+              <button id="wizardNextBtn" type="button" class="px-6 py-2.5 rounded-full bg-chedex text-obsidian text-xs font-semibold hover:bg-chedex/90 transition shadow-lg shadow-chedex/15">
+                Continue
+              </button>
+              <button id="wizardSendBtn" type="button" class="hidden px-6 py-2.5 rounded-full bg-chedex text-obsidian text-xs font-semibold hover:bg-chedex/90 transition shadow-lg shadow-chedex/20">
+                Send to WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Contact Glass Pills -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://wa.me/94702455440" target="_blank" rel="noopener" class="glass-pill px-4 py-2 rounded-full text-xs text-muted hover:text-chedex hover:border-chedex/40 transition">
+            WhatsApp: <span class="text-offwhite font-medium">+94 70 245 5440</span>
+          </a>
+          <a href="mailto:hellochedex@gmail.com" class="glass-pill px-4 py-2 rounded-full text-xs text-muted hover:text-chedex hover:border-chedex/40 transition">
+            Email: <span class="text-offwhite font-medium">hellochedex@gmail.com</span>
+          </a>
+          <a href="https://instagram.com/chedex.lk" target="_blank" rel="noopener" class="glass-pill px-4 py-2 rounded-full text-xs text-muted hover:text-chedex hover:border-chedex/40 transition">
+            Instagram: <span class="text-offwhite font-medium">@chedex.lk</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-20 sm:py-28 border-b border-white/[0.06]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <p class="font-mono text-xs font-medium tracking-widest uppercase text-chedex mb-3">FAQ</p>
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase text-offwhite">
+            QUESTIONS, ANSWERED.
+          </h2>
+        </div>
+
+        <div class="space-y-3.5 reveal">
+          <div class="faq-item glass rounded-2xl overflow-hidden" data-open="true">
+            <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-sm sm:text-base text-offwhite">What services does CHEDEX provide?</span>
+              <span class="faq-icon text-xl text-muted transition-transform duration-300 leading-none">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-muted leading-relaxed">
+                CHEDEX provides website development, digital marketing, SEO, graphic design, and website maintenance to help businesses strengthen their digital presence.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass rounded-2xl overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-sm sm:text-base text-offwhite">How do we get started with CHEDEX?</span>
+              <span class="faq-icon text-xl text-muted transition-transform duration-300 leading-none">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-muted leading-relaxed">
+                Simply contact us through WhatsApp or our inquiry form. Tell us about your business and goals, and our team will discuss a suitable solution.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass rounded-2xl overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-sm sm:text-base text-offwhite">How much does a website or digital service cost?</span>
+              <span class="faq-icon text-xl text-muted transition-transform duration-300 leading-none">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-muted leading-relaxed">
+                Pricing depends on your project requirements, features, and scope. Contact us for a personalized quotation based on your needs.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass rounded-2xl overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-sm sm:text-base text-offwhite">Does CHEDEX provide ongoing website support?</span>
+              <span class="faq-icon text-xl text-muted transition-transform duration-300 leading-none">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-muted leading-relaxed">
+                Yes. We provide website maintenance and ongoing support based on the agreed service arrangement.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item glass rounded-2xl overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left gap-4">
+              <span class="font-semibold text-sm sm:text-base text-offwhite">Can CHEDEX help with social media and digital marketing?</span>
+              <span class="faq-icon text-xl text-muted transition-transform duration-300 leading-none">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner px-6 pb-5 text-sm text-muted leading-relaxed">
+                Yes. We provide digital marketing and graphic design services to help businesses improve their online presence and communicate consistently with their audience.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 9. CLOSING CTA & MINIMAL FOOTER ==================== -->
+  <footer id="contact" class="relative z-10 pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Closing CTA Glass Card -->
+      <div class="glass-gold rounded-[32px] p-8 sm:p-14 text-center space-y-6 mb-16 reveal">
+        <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl uppercase text-offwhite leading-[0.95]">
+          READY TO BECOME <span class="text-chedex">MORE?</span>
+        </h2>
+        <p class="text-sm sm:text-base text-muted max-w-xl mx-auto">
+          Tell us about your business and goals. Our team will reply on WhatsApp with a solution that fits.
+        </p>
+        <form id="footerWhatsAppForm" class="max-w-lg mx-auto space-y-3" novalidate>
+          <div class="glass rounded-full p-1.5 flex flex-col sm:flex-row gap-2 sm:items-center">
+            <input
+              id="footerEmail"
+              type="email"
+              required
+              placeholder="Email address"
+              class="flex-1 bg-transparent px-4 py-2.5 text-sm text-offwhite placeholder-muted focus:outline-none"
+            />
+            <button type="submit" class="px-6 py-3 rounded-full bg-chedex text-obsidian font-semibold text-sm hover:bg-chedex/90 transition whitespace-nowrap">
+              Let's work together
+            </button>
+          </div>
+          <p class="font-mono text-[11px] text-muted/80">
+            Opens WhatsApp with your message ready. Nothing is sent until you press Send.
+          </p>
+        </form>
+        <a href="#project-starter" class="inline-block text-xs font-semibold text-chedex hover:underline">
+          Or answer a few quick questions →
+        </a>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-6 space-y-3">
+          <a href="#" class="font-display text-3xl text-offwhite">CHEDEX<span class="text-chedex">.</span></a>
+          <p class="text-sm text-muted max-w-md leading-relaxed">
+            Your partner in digital growth. Serving Ja-Ela, Kandana, Ragama, Wattala, Negombo, Gampaha, Colombo, and businesses across Sri Lanka.
+          </p>
+        </div>
+        <div class="md:col-span-6 space-y-3">
+          <p class="text-xs font-mono uppercase tracking-wider text-offwhite">Newsletter</p>
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5 max-w-md" novalidate>
+            <input
+              id="newsletterEmail"
+              type="email"
+              required
+              placeholder="Email address"
+              class="flex-1 px-4 py-2.5 rounded-full glass-pill text-sm text-offwhite placeholder-muted focus:outline-none focus:border-chedex transition"
+            />
+            <button type="submit" class="px-6 py-2.5 rounded-full glass-pill text-offwhite text-xs font-semibold hover:border-chedex hover:text-chedex transition">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <p>© 2026 CHEDEX. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="https://wa.me/94702455440" target="_blank" rel="noopener" class="hover:text-chedex transition">WhatsApp</a>
+          <a href="mailto:hellochedex@gmail.com" class="hover:text-chedex transition">Email</a>
+          <a href="https://instagram.com/chedex.lk" target="_blank" rel="noopener" class="hover:text-chedex transition">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FROSTED-GLASS SERVICE DELIVERABLES MODAL ==================== -->
+  <div id="serviceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="relative w-full max-w-lg glass-strong rounded-[28px] p-7 sm:p-8 border border-chedex/35">
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full glass-pill text-muted hover:text-offwhite flex items-center justify-center transition">
+        ✕
+      </button>
+      <p id="modalTag" class="font-mono text-[10px] uppercase tracking-widest text-chedex mb-2"></p>
+      <h3 id="modalTitle" class="font-display text-3xl sm:text-4xl uppercase text-offwhite mb-3"></h3>
+      <p id="modalDesc" class="text-sm text-muted leading-relaxed mb-6"></p>
+      <div class="space-y-3 mb-7">
+        <p class="font-mono text-[10px] uppercase tracking-wider text-offwhite">Deliverables included</p>
+        <ul id="modalList" class="space-y-2.5 text-sm text-offwhite/90"></ul>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="#project-starter" id="modalCta" class="flex-1 text-center px-6 py-3 rounded-full bg-chedex text-obsidian text-xs font-semibold hover:bg-chedex/90 transition">
+          Start a project
+        </a>
+        <button id="modalDismiss" type="button" class="px-5 py-3 rounded-full glass-pill text-offwhite text-xs font-medium hover:bg-white/10 transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 max-w-sm px-5 py-3.5 rounded-2xl glass-strong border border-chedex/40 text-xs font-medium text-offwhite">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==================== INTERACTIVE SCRIPT ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = '94702455440';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function openWhatsApp(message) {
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const hidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !hidden);
+      menuIconClose.classList.toggle('hidden', hidden);
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Studio Workspace Preview Desk/Mob toggle
+    const studioCanvas = document.getElementById('studioCanvas');
+    const previewDesktopBtn = document.getElementById('previewDesktopBtn');
+    const previewMobileBtn = document.getElementById('previewMobileBtn');
+
+    previewDesktopBtn.addEventListener('click', () => {
+      studioCanvas.style.maxWidth = '100%';
+      previewDesktopBtn.classList.add('bg-white/15', 'text-offwhite');
+      previewDesktopBtn.classList.remove('text-muted');
+      previewMobileBtn.classList.remove('bg-white/15', 'text-offwhite');
+      previewMobileBtn.classList.add('text-muted');
+    });
+    previewMobileBtn.addEventListener('click', () => {
+      studioCanvas.style.maxWidth = '265px';
+      previewMobileBtn.classList.add('bg-white/15', 'text-offwhite');
+      previewMobileBtn.classList.remove('text-muted');
+      previewDesktopBtn.classList.remove('bg-white/15', 'text-offwhite');
+      previewDesktopBtn.classList.add('text-muted');
+    });
+
+    // Email -> WhatsApp forms
+    function bindEmailForm(formId, inputId) {
+      document.getElementById(formId).addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById(inputId);
+        const email = input.value.trim();
+        if (!email || !email.includes('@')) {
+          showToast('Please enter a valid email address.');
+          input.focus();
+          return;
+        }
+        openWhatsApp(`Hi CHEDEX! I'd like to discuss a project. My email is ${email}.`);
+        showToast('Opening WhatsApp with your message ready.');
+        input.value = '';
+      });
+    }
+    bindEmailForm('footerWhatsAppForm', 'footerEmail');
+
+    // Service Deliverables Modal
+    const serviceData = {
+      web: {
+        tag: 'design · mobile · seo · launch',
+        title: 'Web development',
+        desc: 'Fast, responsive websites and online stores built around one goal: turning visitors into customers.',
+        items: [
+          'Bespoke design system matched to your brand colors & voice',
+          'Fluid mobile-first responsive build tested across devices',
+          'SEO-ready semantic markup & fast Core Web Vitals',
+          'WhatsApp & inquiry lead capture flow ready on day one'
+        ]
+      },
+      seo: {
+        tag: 'Sri Lanka local search',
+        title: 'SEO',
+        desc: 'Technical and content SEO so people searching for what you offer find your business first.',
+        items: [
+          'Local Sri Lanka keyword mapping & on-page structure',
+          'Meta titles, descriptions, and structured schema setup',
+          'Mobile speed & technical indexing checks',
+          'Clear monthly visibility & ranking insights'
+        ]
+      },
+      marketing: {
+        tag: 'Social + ads',
+        title: 'Digital marketing',
+        desc: 'Targeted social content and ad campaigns that grow your brand and keep your inbox busy.',
+        items: [
+          'Campaign strategy tailored to your audience & budget',
+          'Meta & social ad creative direction and copywriting',
+          'WhatsApp / lead-generation funnel optimization',
+          'Ongoing performance tuning for higher ROI'
+        ]
+      },
+      design: {
+        tag: 'Brand consistency',
+        title: 'Graphic design',
+        desc: 'Social posts, ads, posters, and brand materials that look sharp and keep your identity consistent.',
+        items: [
+          'Social media post, carousel & story design packs',
+          'Ad creatives, promotional posters & launch graphics',
+          'Typography, color palette & visual brand guidelines',
+          'Print-ready and web-optimized exports'
+        ]
+      },
+      maintenance: {
+        tag: 'Backups · Security · Updates',
+        title: 'Website maintenance',
+        desc: 'Regular updates, backups, security checks, and quick fixes so your site stays fast and online.',
+        items: [
+          'Scheduled cloud backups & uptime monitoring',
+          'Security checks, patches & speed tuning',
+          'Content, text, and visual updates on request',
+          'Direct WhatsApp support whenever you need help'
+        ]
+      }
+    };
+
+    const modal = document.getElementById('serviceModal');
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const d = serviceData[card.dataset.service];
+        if (!d) return;
+        document.getElementById('modalTag').textContent = d.tag;
+        document.getElementById('modalTitle').textContent = d.title;
+        document.getElementById('modalDesc').textContent = d.desc;
+        document.getElementById('modalList').innerHTML = d.items.map(item =>
+          `<li class="flex items-start gap-2.5"><span class="text-chedex font-bold">✓</span><span>${item}</span></li>`
+        ).join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalDismiss').addEventListener('click', closeModal);
+    document.getElementById('modalCta').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // 7-Step Interactive Project Starter Wizard
+    const wizardState = {
+      services: new Set(),
+      business: '',
+      industry: '',
+      goal: '',
+      timeline: '',
+      budget: '',
+      contact: ''
+    };
+
+    const wizardSteps = [
+      {
+        label: '01 / 07 · Service',
+        title: 'What can we help you with?',
+        subtitle: 'Select all that apply.',
+        render: () => {
+          const opts = [
+            'Website Development', 'E-commerce Website', 'SEO',
+            'Digital Marketing', 'Social Media Management', 'Graphic Design',
+            'Branding & Identity', 'Website Maintenance', 'Other'
+          ];
+          return `<div class="flex flex-wrap gap-2.5">${opts.map(o =>
+            `<button type="button" data-service-chip="${o}" aria-pressed="${wizardState.services.has(o)}" class="wizard-chip glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm text-offwhite hover:border-chedex/60 transition">${o}</button>`
+          ).join('')}</div>`;
+        },
+        bind: () => {
+          document.querySelectorAll('[data-service-chip]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const val = btn.dataset.serviceChip;
+              if (wizardState.services.has(val)) {
+                wizardState.services.delete(val);
+                btn.setAttribute('aria-pressed', 'false');
+              } else {
+                wizardState.services.add(val);
+                btn.setAttribute('aria-pressed', 'true');
+              }
+            });
+          });
+        }
+      },
+      {
+        label: '02 / 07 · Business',
+        title: 'What is your business name?',
+        subtitle: 'Tell us the brand we are building for.',
+        render: () => `<input id="wBiz" type="text" value="${wizardState.business}" placeholder="e.g., Ceylon Roasters" class="w-full px-5 py-3.5 rounded-2xl glass-pill text-sm text-offwhite placeholder-muted focus:outline-none focus:border-chedex transition" />`,
+        bind: () => {
+          document.getElementById('wBiz').addEventListener('input', e => wizardState.business = e.target.value);
+        }
+      },
+      {
+        label: '03 / 07 · Industry',
+        title: 'Which industry are you in?',
+        subtitle: 'Helps us align tone, layout, and SEO strategy.',
+        render: () => `<input id="wInd" type="text" value="${wizardState.industry}" placeholder="e.g., Retail, Hospitality, Healthcare, Tech" class="w-full px-5 py-3.5 rounded-2xl glass-pill text-sm text-offwhite placeholder-muted focus:outline-none focus:border-chedex transition" />`,
+        bind: () => {
+          document.getElementById('wInd').addEventListener('input', e => wizardState.industry = e.target.value);
+        }
+      },
+      {
+        label: '04 / 07 · Goal',
+        title: 'What is your main goal?',
+        subtitle: 'Pick the outcome that matters most right now.',
+        render: () => {
+          const opts = ['More leads & WhatsApp inquiries', 'Launch an online store', 'Look more credible online', 'Rank higher on Google', 'Grow social media presence'];
+          return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${opts.map(o =>
+            `<button type="button" data-single="goal" data-val="${o}" aria-pressed="${wizardState.goal === o}" class="wizard-chip glass-pill px-4 py-3 rounded-2xl text-left text-xs sm:text-sm text-offwhite hover:border-chedex/60 transition">${o}</button>`
+          ).join('')}</div>`;
+        },
+        bind: () => bindSingleChoice('goal')
+      },
+      {
+        label: '05 / 07 · Timeline',
+        title: 'When would you like to launch?',
+        subtitle: 'A rough window is completely fine.',
+        render: () => {
+          const opts = ['ASAP (within 2 weeks)', 'Within 1 month', '2–3 months', 'Just exploring ideas'];
+          return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${opts.map(o =>
+            `<button type="button" data-single="timeline" data-val="${o}" aria-pressed="${wizardState.timeline === o}" class="wizard-chip glass-pill px-4 py-3 rounded-2xl text-left text-xs sm:text-sm text-offwhite hover:border-chedex/60 transition">${o}</button>`
+          ).join('')}</div>`;
+        },
+        bind: () => bindSingleChoice('timeline')
+      },
+      {
+        label: '06 / 07 · Budget',
+        title: 'Do you have an approximate budget?',
+        subtitle: 'Optional—helps us propose the right scope.',
+        render: () => {
+          const opts = ['Starter package', 'Growth / Custom website', 'Full digital retainer', 'Not sure yet — advise me'];
+          return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${opts.map(o =>
+            `<button type="button" data-single="budget" data-val="${o}" aria-pressed="${wizardState.budget === o}" class="wizard-chip glass-pill px-4 py-3 rounded-2xl text-left text-xs sm:text-sm text-offwhite hover:border-chedex/60 transition">${o}</button>`
+          ).join('')}</div>`;
+        },
+        bind: () => bindSingleChoice('budget')
+      },
+      {
+        label: '07 / 07 · Finish',
+        title: 'Ready to send your brief?',
+        subtitle: 'Add your email or phone (optional), then open WhatsApp.',
+        render: () => `<input id="wContact" type="text" value="${wizardState.contact}" placeholder="Your email or phone number (optional)" class="w-full px-5 py-3.5 rounded-2xl glass-pill text-sm text-offwhite placeholder-muted focus:outline-none focus:border-chedex transition" />`,
+        bind: () => {
+          document.getElementById('wContact').addEventListener('input', e => wizardState.contact = e.target.value);
+        }
+      }
+    ];
+
+    function bindSingleChoice(field) {
+      document.querySelectorAll(`[data-single="${field}"]`).forEach(btn => {
+        btn.addEventListener('click', () => {
+          wizardState[field] = btn.dataset.val;
+          document.querySelectorAll(`[data-single="${field}"]`).forEach(b => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+    }
+
+    let stepIdx = 0;
+    const wizardBody = document.getElementById('wizardBody');
+    const wizardStepLabel = document.getElementById('wizardStepLabel');
+    const wizardPercent = document.getElementById('wizardPercent');
+    const wizardProgressBar = document.getElementById('wizardProgressBar');
+    const wizardBackBtn = document.getElementById('wizardBackBtn');
+    const wizardSkipBtn = document.getElementById('wizardSkipBtn');
+    const wizardNextBtn = document.getElementById('wizardNextBtn');
+    const wizardSendBtn = document.getElementById('wizardSendBtn');
+
+    function renderWizardStep() {
+      const s = wizardSteps[stepIdx];
+      wizardStepLabel.textContent = s.label;
+      const pct = Math.round(((stepIdx + 1) / wizardSteps.length) * 100);
+      wizardPercent.textContent = `${pct}%`;
+      wizardProgressBar.style.width = `${pct}%`;
+
+      wizardBody.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-semibold text-offwhite mb-1">${s.title}</h3>
+            <p class="text-sm text-muted">${s.subtitle}</p>
+          </div>
+          ${s.render()}
+        </div>
+      `;
+      s.bind();
+
+      wizardBackBtn.disabled = stepIdx === 0;
+      const isLast = stepIdx === wizardSteps.length - 1;
+      wizardNextBtn.classList.toggle('hidden', isLast);
+      wizardSkipBtn.classList.toggle('hidden', isLast);
+      wizardSendBtn.classList.toggle('hidden', !isLast);
+    }
+
+    wizardBackBtn.addEventListener('click', () => {
+      if (stepIdx > 0) { stepIdx--; renderWizardStep(); }
+    });
+    wizardSkipBtn.addEventListener('click', () => {
+      if (stepIdx < wizardSteps.length - 1) { stepIdx++; renderWizardStep(); }
+    });
+    wizardNextBtn.addEventListener('click', () => {
+      if (stepIdx < wizardSteps.length - 1) { stepIdx++; renderWizardStep(); }
+    });
+    wizardSendBtn.addEventListener('click', () => {
+      const services = wizardState.services.size ? Array.from(wizardState.services).join(', ') : 'General Inquiry';
+      const msg =
+        `Hi CHEDEX! I'd like to start a project.\n\n` +
+        `• Services: ${services}\n` +
+        `• Business: ${wizardState.business || 'Not provided'}\n` +
+        `• Industry: ${wizardState.industry || 'Not provided'}\n` +
+        `• Goal: ${wizardState.goal || 'Not provided'}\n` +
+        `• Timeline: ${wizardState.timeline || 'Flexible'}\n` +
+        `• Budget: ${wizardState.budget || 'Not sure yet'}\n` +
+        `• Contact: ${wizardState.contact || 'Via WhatsApp'}`;
+      openWhatsApp(msg);
+      showToast('Opening WhatsApp with your project brief!');
+    });
+
+    renderWizardStep();
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        document.querySelectorAll('.faq-item').forEach(el => el.setAttribute('data-open', 'false'));
+        item.setAttribute('data-open', isOpen ? 'false' : 'true');
+      });
+    });
+
+    // Newsletter
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      const email = input.value.trim();
+      if (!email || !email.includes('@')) {
+        showToast('Please enter a valid email address.');
+        return;
+      }
+      showToast(`Thanks! ${email} is subscribed to CHEDEX updates.`);
+      input.value = '';
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
